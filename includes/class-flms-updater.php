@@ -10,9 +10,9 @@
 	exit;
 }
 
-require dirname( FLMS_PLUGIN_FILE ) . '/assets/library/plugin-update-checker-5.5/plugin-update-checker.php';
+require dirname( FLMS_PLUGIN_FILE ) . '/assets/library/plugin-update-checker-6.0/plugin-update-checker.php';
 
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 $myUpdateChecker = PucFactory::buildUpdateChecker(
 	'https://github.com/greggoryhogan/fragments-lms/', // GitHub URL of your repo

@@ -4,6 +4,7 @@ Plugin Name:  Fragments LMS
 Plugin URI:	  https://fragmentlms.com
 Description:  Learning management software built for developers, by developers
 Version:	  1.5.6
+Requires PHP: 7.4
 Author:		  Fragment
 Author URI:   https://fragmentwebworks.com
 License:      GPL2
