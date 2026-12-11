@@ -1068,7 +1068,7 @@ class FLMS_Reports {
                                         $fields[] = $user->user_email;
                                     }
                                     $fields[] = date($date_format, strtotime($result->completion_date));
-                                    fputcsv($open,$fields,$separator);
+                                    fputcsv($open,$fields,$separator, '"', '\\');
                                 }
                             }
                         } 
@@ -1129,7 +1129,7 @@ class FLMS_Reports {
                                     $fields[] = date($date_format, strtotime($result->enroll_date));
                                     $fields[] = $progress;
                                     $fields[] = $last_active;
-                                    fputcsv($open,$fields,$separator);
+                                    fputcsv($open,$fields,$separator, '"', '\\');
                                 }
                             }
                         }
@@ -1221,7 +1221,7 @@ class FLMS_Reports {
                                 }
                                 $fields[] = $data['date'];
                                 $fields[] = $data['credits'];
-                                fputcsv($open,$fields,$separator);
+                                fputcsv($open,$fields,$separator, '"', '\\');
                             }
                         }
                         
@@ -1464,7 +1464,7 @@ class FLMS_Reports {
                                 $fields[] =  number_format(floatval($data['total']), 2);
                                 $fields[] = number_format(floatval($data['due']), 2);
                                 
-                                fputcsv($open,$fields,$separator);
+                                fputcsv($open,$fields,$separator, '"', '\\');
                             }
                         }
                         

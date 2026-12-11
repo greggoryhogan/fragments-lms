@@ -1844,7 +1844,7 @@ class FLMS_Ajax {
 										}
 									}
 									$fields = apply_filters('flms_export_content_row', $fields, $id, 'courses');
-									fputcsv($open,$fields,$separator);
+									fputcsv($open,$fields,$separator, '"', '\\');
 								}
 							}
 							
@@ -1936,7 +1936,7 @@ class FLMS_Ajax {
 									}
 								}
 								$fields = apply_filters('flms_export_content_row', $fields, $id, 'lessons');
-								fputcsv($open,$fields,$separator);
+								fputcsv($open,$fields,$separator, '"', '\\');
 							}
 							
 						}
@@ -2025,7 +2025,7 @@ class FLMS_Ajax {
 								}
 								$fields[] = get_post_status();
 								$fields = apply_filters('flms_export_content_row', $fields, $id, 'topics');
-								fputcsv($open,$fields,$separator);
+								fputcsv($open,$fields,$separator, '"', '\\');
 							}
 							
 						}
@@ -2194,7 +2194,7 @@ class FLMS_Ajax {
 										}
 									}
 									$fields = apply_filters('flms_export_content_row', $fields, $id, 'exams');
-									fputcsv($open,$fields,$separator);
+									fputcsv($open,$fields,$separator, '"', '\\');
 								}
 							}
 							
@@ -2290,7 +2290,7 @@ class FLMS_Ajax {
 							//$fields = "$id\t$title\t$categories\t$question_type\t$content\t$status\t$options\t$answers\n";
 							$fields = array($id,$title,$categories,$question_type,$content,$status,$order,$options,$answers);
 							$fields = apply_filters('flms_export_content_row', $fields, $id, 'questions');
-							fputcsv($open,$fields,$separator);
+							fputcsv($open,$fields,$separator, '"', '\\');
 
 							
 						}
@@ -2348,7 +2348,7 @@ class FLMS_Ajax {
 						$users = get_users($args);
 						foreach($users as $user) {
 							$fields = flms_export_user_data($user);
-							fputcsv($open,$fields,$separator);
+							fputcsv($open,$fields,$separator, '"', '\\');
 							$processed_users++;
 						}
 						$iterations++;
@@ -2435,7 +2435,7 @@ class FLMS_Ajax {
 				if (($handle = fopen($file_url, 'r')) !== false) {
 					$rows = 0;
 					$course_manager = new FLMS_Course_Manager();
-					while (($data = fgetcsv($handle, 1000, $deliminator)) !== false) {
+					while (($data = fgetcsv($handle, 1000, $deliminator, '"', '\\')) !== false) {
 						if(++$rows > 1) { //skip headers
 							
 							if($field_indexes['Course Name'] != -2) {
@@ -2636,7 +2636,7 @@ class FLMS_Ajax {
 				if (($handle = fopen($file_url, 'r')) !== false) {
 					$rows = 0;
 					$course_manager = new FLMS_Course_Manager();
-					while (($data = fgetcsv($handle, 1000, $deliminator)) !== false) {
+					while (($data = fgetcsv($handle, 1000, $deliminator, '"', '\\')) !== false) {
 						if(++$rows > 1) { //skip headers
 							
 							if($field_indexes['Lesson Name'] != -2) {
@@ -2861,7 +2861,7 @@ class FLMS_Ajax {
 							$fields[] = get_user_meta($user->ID, $index, true);
 						}
 					}
-					fputcsv($open,$fields,$separator);
+					fputcsv($open,$fields,$separator, '"', '\\');
 				}
 				fclose($open);
 				break;
@@ -2930,7 +2930,7 @@ class FLMS_Ajax {
 					'message' => 'File upload error. Could not find the field deliminator in the csv. Please check your import file.',
 				));
 			}
-			$columns = fgetcsv($handle, 1000, $deliminator);
+			$columns = fgetcsv($handle, 1000, $deliminator, '"', '\\');
 			foreach($header_fields as $field) {
 				$key = array_search($field, $columns);
 				/*if($key !== false) {

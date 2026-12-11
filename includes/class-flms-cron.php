@@ -16,7 +16,7 @@ class FLMS_Cron {
             $course_import_count = 0;
             if (($handle = fopen($file, 'r')) !== false) {
                 $deliminator = flms_detect_csv_elimiter($file);
-                while (($data = fgetcsv($handle, 0, $deliminator)) !== false) {
+                while (($data = fgetcsv($handle, 0, $deliminator, '"', '\\')) !== false) {
                     ++$course_import_count;
                 }
                 update_option('flms_courses_import_ct', $course_import_count);
@@ -28,7 +28,7 @@ class FLMS_Cron {
         $rows = 0;
         if (($handle = fopen($file, 'r')) !== false) {
             $deliminator = flms_detect_csv_elimiter($file);
-            while (($data = fgetcsv($handle, 0, $deliminator)) !== false) {
+            while (($data = fgetcsv($handle, 0, $deliminator, '"', '\\')) !== false) {
                 $rows++;
         
                 // Skip rows that are not in the current batch
@@ -480,7 +480,7 @@ class FLMS_Cron {
             $course_import_count = 0;
             if (($handle = fopen($file, 'r')) !== false) {
                 $deliminator = flms_detect_csv_elimiter($file);
-                while (($data = fgetcsv($handle, 1000, $deliminator)) !== false) {
+                while (($data = fgetcsv($handle, 1000, $deliminator, '"', '\\')) !== false) {
                     ++$course_import_count;
                 }
                 update_option('flms_exams_import_ct', $course_import_count);
@@ -498,7 +498,7 @@ class FLMS_Cron {
         $rows = 0;
         if (($handle = fopen($file, 'r')) !== false) {
             $deliminator = flms_detect_csv_elimiter($file);
-            while (($data = fgetcsv($handle, 0, $deliminator)) !== false) {
+            while (($data = fgetcsv($handle, 0, $deliminator, '"', '\\')) !== false) {
                 $rows++;
 
                  // Skip rows that are not in the current batch
@@ -780,7 +780,7 @@ class FLMS_Cron {
             $course_import_count = 0;
             if (($handle = fopen($file, 'r')) !== false) {
                 $deliminator = flms_detect_csv_elimiter($file);
-                while (($data = fgetcsv($handle, 0, $deliminator)) !== false) {
+                while (($data = fgetcsv($handle, 0, $deliminator, '"', '\\')) !== false) {
                     ++$course_import_count;
                 }
                 update_option('flms_questions_import_ct', $course_import_count);
@@ -797,7 +797,7 @@ class FLMS_Cron {
         $rows = 0;
         if (($handle = fopen($file, 'r')) !== false) {
             $deliminator = flms_detect_csv_elimiter($file);
-            while (($data = fgetcsv($handle, 0, $deliminator)) !== false) {
+            while (($data = fgetcsv($handle, 0, $deliminator, '"', '\\')) !== false) {
                 $rows++;
 
                  // Skip rows that are not in the current batch
@@ -1017,7 +1017,7 @@ class FLMS_Cron {
         if (($handle = fopen($file, 'r')) !== false) {
             $rows = 0;
             $deliminator = flms_detect_csv_elimiter($file);
-            while (($data = fgetcsv($handle, 1000, $deliminator)) !== false) {
+            while (($data = fgetcsv($handle, 1000, $deliminator, '"', '\\')) !== false) {
                 if(++$rows > 1) { //skip headers
                     $user_data[] = $data;
                 }
@@ -1479,7 +1479,7 @@ class FLMS_Cron {
         $users = get_users($args);
         foreach($users as $user) {
             $fields = flms_export_user_data($user);
-            fputcsv($open,$fields,$separator);
+            fputcsv($open,$fields,$separator, '"', '\\');
             $processed_users++;
         }
         fclose($open);

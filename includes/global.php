@@ -2640,7 +2640,7 @@ function flms_detect_csv_elimiter(string $pathToCSVFile): ?string {
     fclose($handle);
 
     foreach ($delimiters as $delimiterCharacter => $delimiterCount) {
-        $foundColumnsWithThisDelimiter = count(str_getcsv($firstLine, $delimiterCharacter));
+        $foundColumnsWithThisDelimiter = count(str_getcsv($firstLine, $delimiterCharacter, '"', '\\'));
         if ($foundColumnsWithThisDelimiter > 1) {
             $delimiters[$delimiterCharacter] = $foundColumnsWithThisDelimiter;
         } else {
